@@ -91,3 +91,399 @@ footer { max-width:1180px; margin:auto; padding:25px 28px 35px; border-top:1px s
 .cv-buttons .button:hover {
     transform: translateY(-4px);
 }
+
+css
+/* ==================================
+   ANIMACIONES DEL PORTAFOLIO
+================================== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Efecto interactivo en proyectos */
+
+.project-card {
+    transition:
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+    border-color: #9b8cff;
+    box-shadow: 0 12px 35px rgba(155, 140, 255, 0.10);
+}
+
+/* Efecto en botones */
+
+.button {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(155, 140, 255, 0.18);
+}
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .project-card,
+    .button {
+        transition: none !important;
+        transform: none !important;
+    }
+}
+/* PROYECTOS ACADEMICOS */
+
+.academic-title {
+    margin-top: 65px;
+    margin-bottom: 25px;
+    font-size: 2rem;
+}
+
+.academic-title span {
+    color: var(--accent);
+}
+/* ==========================================
+   NUEVA IDENTIDAD VISUAL - KEVIN SOTO
+   ESTILO TERMINAL / DEVELOPER
+========================================== */
+
+:root {
+    --bg: #090909;
+    --panel: #101010;
+    --panel2: #171717;
+    --text: #f2f2f2;
+    --muted: #a3a3a3;
+    --line: #292929;
+    --accent: #16a34a;
+    --cyan: #22c55e;
+}
+
+/* TIPOGRAFÍA */
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Courier New", monospace;
+}
+
+/* ENCABEZADO */
+
+.site-header {
+    border-bottom: 1px solid #202020;
+}
+
+.logo {
+    font-family: "Courier New", monospace;
+    font-size: 1.3rem;
+}
+
+.logo span,
+h1 span,
+h2 span {
+    color: var(--accent);
+}
+
+.nav {
+    font-family: "Courier New", monospace;
+}
+
+.nav a:hover {
+    color: var(--accent);
+}
+
+.nav .nav-cta {
+    border-color: #333;
+}
+
+/* PORTADA PRINCIPAL */
+
+.hero {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    grid-template-columns: 1fr;
+}
+
+.hero-copy {
+    width: 100%;
+    max-width: 1050px;
+}
+
+.hero-card {
+    display: none;
+}
+
+.hero .eyebrow {
+    margin-bottom: 25px;
+    color: var(--accent);
+}
+
+h1 {
+    max-width: 100%;
+    font-family: "Courier New", monospace;
+    font-size: clamp(2.3rem, 6vw, 4.5rem);
+    margin: 35px 0;
+}
+
+.hero-text {
+    margin: auto;
+    font-family: "Courier New", monospace;
+}
+
+.hero-meta {
+    justify-content: center;
+}
+
+/* BOTONES */
+
+.button {
+    border-radius: 6px;
+    font-family: "Courier New", monospace;
+}
+
+.button-primary {
+    background: var(--accent);
+    color: #050505;
+}
+
+.button-primary:hover {
+    background: #22c55e;
+    box-shadow: 0 0 20px #16a34a45;
+}
+
+.button-secondary {
+    border-color: #333;
+}
+
+.button-secondary:hover {
+    border-color: var(--accent);
+}
+
+/* SECCIONES */
+
+.section-label,
+.eyebrow,
+.project-number {
+    color: var(--accent);
+}
+
+.section {
+    border-color: var(--line);
+}
+
+.skill-card,
+.project-card,
+.education-box {
+    background: #101010;
+    border: 1px solid #292929;
+    border-radius: 8px;
+}
+
+.project-card:hover,
+.skill-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 20px #16a34a15;
+}
+
+/* ETIQUETAS */
+
+.tags span {
+    background: #171717;
+    border-color: #303030;
+    color: #bdbdbd;
+    font-family: "Courier New", monospace;
+}
+
+/* ENLACES */
+
+.project-card > a {
+    color: var(--accent);
+}
+
+/* CURRICULUM */
+
+.cv-buttons .button {
+    font-family: "Courier New", monospace;
+}
+
+/* CONTACTO */
+
+.contact-box {
+    background: #101010;
+    border-color: #292929;
+    border-radius: 8px;
+}
+
+/* PIE DE PAGINA */
+
+footer {
+    border-color: #292929;
+    font-family: "Courier New", monospace;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 760px) {
+    .hero {
+        min-height: 75vh;
+        padding-top: 80px;
+        padding-bottom: 80px;
+    }
+
+    h1 {
+        font-size: 2.4rem;
+    }
+}
+/* ==================================
+   NAVEGACIÓN ENTRE PANTALLAS
+================================== */
+
+[data-page] {
+    display: none;
+    animation: pageEnter 0.4s ease;
+}
+
+[data-page].active-page {
+    display: block;
+}
+
+[data-page="inicio"].active-page {
+    display: flex;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MENÚ ACTIVO */
+
+.nav a.active-link {
+    color: var(--accent);
+}
+
+/* BOTÓN VOLVER */
+
+.back-home {
+    display: inline-flex;
+    margin-bottom: 35px;
+    color: var(--accent);
+    font-family: "Courier New", monospace;
+    cursor: pointer;
+}
+
+.back-home:hover {
+    text-decoration: underline;
+}
+
+/* ==================================
+   PANTALLA DE BIENVENIDA
+================================== */
+
+.welcome-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #080808;
+    text-align: center;
+    padding: 30px;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.welcome-content {
+    max-width: 1000px;
+    width: 100%;
+}
+
+.welcome-status {
+    color: #16a34a;
+    font-size: 13px;
+    letter-spacing: 4px;
+    margin-bottom: 55px;
+}
+
+.welcome-content h1 {
+    font-size: clamp(40px, 7vw, 85px);
+    color: #f5f5f5;
+    margin-bottom: 20px;
+}
+
+.welcome-content h1 span {
+    color: #16a34a;
+}
+
+.welcome-content h2 {
+    font-size: clamp(25px, 4vw, 48px);
+    color: #f5f5f5;
+    margin-bottom: 25px;
+}
+
+.welcome-content p {
+    color: #aaa;
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 700px;
+    margin: 0 auto 40px;
+}
+
+#enter-portfolio {
+    background: #16a34a;
+    color: #050505;
+    border: none;
+    padding: 20px 55px;
+    font-size: 17px;
+    font-weight: bold;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#enter-portfolio:hover {
+    background: #22c55e;
+    transform: translateY(-4px);
+}
+
+/* OCULTAR PORTAFOLIO AL INICIO */
+
+body.welcome-active > header,
+body.welcome-active > main,
+body.welcome-active > footer {
+    display: none;
+}
+
+/* ANIMACIÓN DE SALIDA */
+
+.welcome-screen.welcome-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}

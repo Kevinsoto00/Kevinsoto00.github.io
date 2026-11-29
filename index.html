@@ -10,21 +10,51 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="welcome-active">  <!-- PANTALLA DE BIENVENIDA -->
+<section class="welcome-screen" id="welcome-screen">
+
+    <div class="welcome-content">
+
+        <div class="welcome-status">
+            ● AVAILABLE FOR NEW CHALLENGES
+        </div>
+
+        <h1>
+            Hello, I'm <span>Kevin Soto.</span>
+        </h1>
+
+        <h2>
+            I build solutions with technology.
+        </h2>
+
+        <p>
+            Software Engineering student interested in backend
+            development, databases and Big Data.
+        </p>
+
+        <button id="enter-portfolio">
+            ENTER →
+        </button>
+
+    </div>
+
+</section>
   <header class="site-header">
-    <a class="logo" href="#inicio">KS<span>.</span></a>
+    <a class="logo" href="#inicio"><span>.</span></a>
     <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
-    <nav class="nav" id="nav">
-      <a href="#sobre-mi">Sobre mí</a>
-      <a href="#habilidades">Habilidades</a>
-      <a href="#proyectos">Proyectos</a>
-      <a href="#contacto" class="nav-cta">Contacto ↗</a>
-    </nav>
+<nav class="nav" id="nav">
+    <a href="#inicio" data-page-target="inicio">Home</a>
+    <a href="#sobre-mi" data-page-target="sobre-mi">About</a>
+    <a href="#proyectos" data-page-target="proyectos">Projects</a>
+    <a href="#experiencia" data-page-target="experiencia">Experience</a>
+    <a href="#curriculum" data-page-target="curriculum">CV</a>
+    <a href="#contacto" data-page-target="contacto">Contact</a>
+</nav>
   </header>
 
   <main>
-    <section class="hero section" id="inicio">
-      <div class="hero-copy">
+<section class="hero section" id="inicio" data-page="inicio">
+        <div class="hero-copy">
         <p class="eyebrow"><span class="status-dot"></span> DISPONIBLE PARA NUEVOS RETOS</p>
         <h1>Hola, soy <span>Kevin Soto.</span><br>Construyo soluciones<br>con tecnología.</h1>
         <p class="hero-text">Estudiante de Ingeniería en Software, interesado en el desarrollo backend, las bases de datos y Big Data.</p>
@@ -54,9 +84,8 @@
         </div>
       </div>
     </section>
-
-    <section class="section about" id="sobre-mi">
-      <div class="section-label">01 / SOBRE MÍ</div>
+<section class="section about" id="sobre-mi" data-page="sobre-mi">
+    <div class="section-label">01 / SOBRE MÍ</div>
       <div>
         <h2>Aprender, crear<br>y <span>resolver problemas.</span></h2>
         <p>Estoy desarrollando mi perfil como profesional de Ingeniería en Software mediante proyectos prácticos relacionados con programación, bases de datos, procesamiento de información y visualización de datos.</p>
@@ -64,7 +93,7 @@
       </div>
     </section>
 
-    <section class="section" id="habilidades">
+<section class="section" id="habilidades" data-page="sobre-mi">
       <div class="section-label">02 / HABILIDADES</div>
       <div class="section-content">
         <h2>Herramientas que <span>utilizo.</span></h2>
@@ -86,42 +115,91 @@
       </div>
     </section>
 
-   <section class="section projects" id="proyectos">
+<!-- ==================================
+
+     PROYECTOS
+================================== -->
+
+<section class="section projects" id="proyectos" data-page="proyectos">
     <div class="section-label">03 / PROYECTOS</div>
 
     <div class="section-content">
+
         <h2>Trabajo seleccionado<span>.</span></h2>
 
         <p class="section-intro">
-            Una selección de proyectos y prácticas que muestran mi aprendizaje y experiencia técnica.
+            Una selección de proyectos y prácticas que muestran
+            mi aprendizaje y experiencia técnica.
         </p>
 
-        <div class="project-grid" id="github-projects">
-            <p class="loading">Cargando proyectos desde GitHub...</p>
-        </div>
-    </div>
-</section>
-    <p class="loading">Cargando proyectos desde GitHub...</p>
-</div>
-          <article class="project-card">
-            <div class="project-number">03 / DATA VISUALIZATION</div>
-            <h3>Dashboard de visualización</h3>
-            <p>Desarrollo de visualizaciones interactivas para explorar y comunicar información mediante gráficos.</p>
-            <div class="tags"><span>JavaScript</span><span>Google Charts</span><span>HTML</span></div>
-            <a href="https://github.com/Kevinsoto00" target="_blank" rel="noreferrer">Ver en GitHub ↗</a>
-          </article>
-          <article class="project-card">
-            <div class="project-number">04 / DATA ANALYSIS</div>
-            <h3>Análisis estadístico y desigualdad</h3>
-            <p>Análisis de datos socioeconómicos y exploración de la evolución del índice de Gini en países europeos.</p>
-            <div class="tags"><span>R</span><span>Excel</span><span>Power BI</span></div>
-            <a href="https://github.com/Kevinsoto00" target="_blank" rel="noreferrer">Ver en GitHub ↗</a>
-          </article>
-        </div>
-      </div>
-    </section>
+        <!-- PROYECTOS DE GITHUB -->
 
-    <section class="section education">
+        <div class="project-grid" id="github-projects">
+
+            <p class="loading">
+                Cargando proyectos desde GitHub...
+            </p>
+
+        </div>
+
+        <!-- PROYECTOS ACADÉMICOS -->
+
+        <h2 class="academic-title">
+            Proyectos académicos<span>.</span>
+        </h2>
+
+        <div class="project-grid">
+
+            <article class="project-card">
+
+                <div class="project-number">
+                    01 / DATA VISUALIZATION
+                </div>
+
+                <h3>Dashboard de visualización</h3>
+
+                <p>
+                    Desarrollo de visualizaciones interactivas
+                    para explorar y comunicar información
+                    mediante gráficos.
+                </p>
+
+                <div class="tags">
+                    <span>JavaScript</span>
+                    <span>Google Charts</span>
+                    <span>HTML</span>
+                </div>
+
+            </article>
+
+            <article class="project-card">
+
+                <div class="project-number">
+                    02 / DATA ANALYSIS
+                </div>
+
+                <h3>Análisis estadístico y desigualdad</h3>
+
+                <p>
+                    Análisis de datos socioeconómicos y exploración
+                    de la evolución del índice de Gini en países europeos.
+                </p>
+
+                <div class="tags">
+                    <span>R</span>
+                    <span>Excel</span>
+                    <span>Power BI</span>
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+   <section class="section education" id="experiencia" data-page="experiencia">
       <div class="section-label">04 / FORMACIÓN</div>
       <div class="section-content education-box">
         <div><span class="timeline-dot"></span><p class="project-number">FORMACIÓN ACADÉMICA</p><h3>Ingeniería en Software</h3><p>Formación enfocada en programación, bases de datos, desarrollo de sistemas y análisis de información.</p></div>
@@ -130,7 +208,7 @@
     </section>
 
 <!-- CURRICULUM VITAE -->
-<section class="section" id="curriculum">
+<section class="section" id="curriculum" data-page="curriculum">
 
     <div class="section-label">05 / CURRÍCULUM</div>
 
@@ -162,7 +240,7 @@
     </div>
 
 </section>
-    <section class="section contact" id="contacto">
+    <section class="section contact" id="contacto" data-page="contacto">
       <div class="section-label">05 / CONTACTO</div>
       <div class="contact-box">
         <p class="eyebrow">¿TRABAJAMOS JUNTOS?</p>
@@ -174,7 +252,7 @@
   </main>
 
   <footer>
-    <a class="logo" href="#inicio">KS<span>.</span></a>
+    <a class="logo" href="#inicio"><span>.</span></a>
     <p>Diseñado y desarrollado por Kevin Soto · <span id="year"></span></p>
     <a href="#inicio">Volver arriba ↑</a>
   </footer>
