@@ -73,3 +73,21 @@ h1 {
 .contact { border-top:1px solid var(--line); }.contact-box { background:radial-gradient(circle at 90% 10%,#30295b 0,transparent 35%),var(--panel); border:1px solid var(--line); padding:55px; border-radius:18px; }.contact-box h2 { margin:20px 0; }.contact-box .button { margin-top:20px; }
 footer { max-width:1180px; margin:auto; padding:25px 28px 35px; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; color:var(--muted); font-size:.8rem; }
 @media(max-width:760px) { .site-header { height:68px; }.menu-toggle { display:block; }.nav { display:none; position:absolute; top:68px; left:0; right:0; padding:20px 28px; background:var(--panel); border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; gap:18px; z-index:5; }.nav.open { display:flex; }.section { padding:75px 22px; }.hero { grid-template-columns:1fr; gap:45px; min-height:auto; }.hero-card { max-width:440px; width:100%; margin:auto; }.about,.education { grid-template-columns:1fr; gap:25px; }.skill-groups,.project-grid { grid-template-columns:1fr; }.contact-box { padding:30px 22px; }footer { flex-wrap:wrap; gap:15px; } }
+/* CURRICULUM */
+
+.cv-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.cv-buttons .button {
+    padding: 15px 22px;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+}
+
+.cv-buttons .button:hover {
+    transform: translateY(-4px);
+}
