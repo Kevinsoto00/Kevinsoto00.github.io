@@ -31,14 +31,24 @@ h1 {
 .hero-meta { display:flex; gap:22px; color:var(--muted); font-size:.82rem; flex-wrap:wrap; }
 .hero-card { background:linear-gradient(145deg,#171d29,#0e121a); border:1px solid #2b3444; border-radius:18px; padding:25px; box-shadow:0 25px 80px #0008; transform:rotate(2deg); }
 .card-top { display:flex; justify-content:space-between; color:var(--muted); font-size:.65rem; letter-spacing:1.5px; }
-.avatar { width:105px; height:105px; display:grid; place-items:center; margin:35px auto 20px; border-radius:28px; background:linear-gradient(135deg,var(--accent),var(--cyan)); color:#10121b; font:700 2.4rem "Space Grotesk"; }
+.avatar {
+    width: 125px;
+    height: 125px;
+    display: block;
+    margin: 35px auto 20px;
+    object-fit: cover;
+    object-position: center 35%;
+    border-radius: 28px;
+    border: 3px solid var(--accent);
+    box-shadow: 0 0 25px #9b8cff35;
+}
 .hero-card h2 { text-align:center; font-size:1.4rem; }.hero-card>p { text-align:center; color:var(--muted); font-size:.8rem; margin:7px 0 28px; }
 .code-lines { background:#090c12; border:1px solid var(--line); border-radius:10px; padding:16px; color:#cbd3e0; font: .78rem/2 monospace; }.code-lines span { display:block; }.code-lines i { color:#69758a; font-style:normal; margin-right:10px; }
 .about,.education { display:grid; grid-template-columns:.45fr 1fr; gap:60px; border-top:1px solid var(--line); }
 .section-label { padding-top:8px; }.section h2 { font-size:clamp(2.1rem,4vw,3.3rem); margin-bottom:24px; }.about p,.section-intro,.education-box p:not(.project-number),.contact-box>p:not(.eyebrow) { color:var(--muted); max-width:720px; margin:0 0 15px; }
 .section-content { min-width:0; }.skill-groups { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }.skill-card,.project-card,.education-box { background:var(--panel); border:1px solid var(--line); border-radius:13px; padding:24px; }
 .skill-card h3,.project-card h3,.education-box h3 { font-size:1.2rem; margin-bottom:18px; }.tags { display:flex; flex-wrap:wrap; gap:8px; }.tags span { color:#c5cddd; background:#202735; border:1px solid #2c3748; padding:5px 10px; border-radius:6px; font-size:.75rem; }
-.small-note { color:#707c90; font-size:.78rem; margin-top:16px; }
+.small-note { color:#707c90; font-size:.78rem; margin-top:16 px; }
 .projects { border-top:1px solid var(--line); }.project-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
