@@ -782,3 +782,55 @@ body.welcome-active > footer {
     }
 
 }
+
+/* ==================================
+   MENU MOVIL - AJUSTE FINAL
+================================== */
+
+@media (max-width: 760px) {
+
+    .site-header {
+        position: relative;
+        height: 75px;
+        min-height: 75px;
+        padding: 0 22px;
+    }
+
+    .menu-toggle {
+        display: block;
+        font-size: 1.7rem;
+        cursor: pointer;
+    }
+
+    .nav {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        right: 0;
+        padding: 12px 25px 20px;
+        background: #101010;
+        border-bottom: 1px solid #292929;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 0;
+        z-index: 1000;
+    }
+
+    .nav.open {
+        display: flex;
+    }
+
+    .nav a {
+        display: block;
+        padding: 13px 0;
+        font-size: 0.95rem;
+        border-bottom: 1px solid #202020;
+    }
+
+    .nav a:last-child {
+        border-bottom: none;
+    }
+
+}
