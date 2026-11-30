@@ -92,7 +92,7 @@ footer { max-width:1180px; margin:auto; padding:25px 28px 35px; border-top:1px s
     transform: translateY(-4px);
 }
 
-css
+
 /* ==================================
    ANIMACIONES DEL PORTAFOLIO
 ================================== */
@@ -486,4 +486,299 @@ body.welcome-active > footer {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
+}/* ==================================
+   MEJORA VISUAL - PORTAFOLIO KS
+================================== */
+
+/* ENCABEZADO */
+
+.site-header {
+    max-width: 1250px;
+    padding: 0 35px;
+    height: 85px;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    color: #f2f2f2;
+    font-size: 1.6rem;
+    font-weight: bold;
+    letter-spacing: -2px;
+}
+
+.logo span {
+    color: #16a34a;
+}
+
+/* MENÚ */
+
+.nav {
+    gap: 38px;
+    font-size: 0.95rem;
+}
+
+.nav a {
+    transition: color 0.3s ease;
+}
+
+.nav a:hover {
+    color: #22c55e;
+}
+
+/* PRESENTACIÓN */
+
+.hero {
+    min-height: 82vh;
+    padding-top: 85px;
+    padding-bottom: 85px;
+}
+
+.hero-copy {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.hero h1 {
+    max-width: 950px;
+    margin: 30px auto; 
+    font-size: clamp(2.4rem, 5.2vw, 4.2rem);
+    line-height: 1.18;
+    letter-spacing: -2px;
+}
+
+.hero-text {
+    max-width: 680px;
+    margin: auto;
+    font-size: 1.08rem;
+    line-height: 1.9;
+}
+
+/* BOTONES */
+
+.hero-actions {
+    justify-content: center;
+    gap: 18px;
+    margin-top: 35px;
+}
+
+.button {
+    padding: 16px 24px;
+    border-radius: 7px;
+    transition: all 0.3s ease;
+}
+
+.button-primary:hover {
+    box-shadow: 0 0 25px #16a34a40;
+    transform: translateY(-4px);
+}
+
+.button-secondary:hover {
+    border-color: #16a34a;
+    transform: translateY(-4px);
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 760px) {
+
+    .site-header {
+        padding: 0 22px;
+    }
+
+    .hero {
+        min-height: 75vh;
+        padding: 65px 22px;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.1rem, 9vw, 3rem);
+        letter-spacing: -1px;
+    }
+
+    .hero-text {
+        font-size: 0.95rem;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .button {
+        padding: 14px 18px;
+    }
+
+}
+/* CORRECCIÓN DEL ENCABEZADO */
+
+.site-header {
+    height: 90px;
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    padding: 0 35px;
+}
+
+.logo {
+    display: inline-block;
+    color: #f2f2f2 !important;
+    font-size: 1.6rem;
+    font-weight: bold;
+    line-height: 1;
+    visibility: visible;
+}
+
+.logo span {
+    color: #16a34a !important;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+}
+/* ILUMINACIÓN DEL FONDO */
+
+.welcome-screen {
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            rgba(22, 163, 74, 0.09),
+            transparent 55%
+        ),
+        #080808;
+}
+ /* ANIMACIÓN DE PRESENTACIÓN */
+
+.welcome-content h1,
+.welcome-content h2 {
+    animation: titleAppear 1s ease both;
+}
+
+.welcome-content p {
+    animation: titleAppear 1.3s ease both;
+}
+
+.welcome-status {
+    animation: titleAppear 0.7s ease both;
+}
+
+#enter-portfolio {
+    animation: titleAppear 1.6s ease both;
+}
+
+@keyframes titleAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* ==================================
+   TECH STACK - KEVIN SOTO
+================================== */
+
+.tech-stack {
+    max-width: 850px;
+    margin: 55px auto 0;
+    padding-top: 30px;
+    border-top: 1px solid #252525;
+}
+
+.tech-stack-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    color: #22c55e;
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.tech-line {
+    width: 45px;
+    height: 1px;
+    background: #16a34a;
+    opacity: 0.6;
+}
+
+.tech-subtitle {
+    color: #777;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    margin: 12px 0 30px;
+    text-align: center;
+}
+
+.tech-groups {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    text-align: left;
+}
+
+.tech-group {
+    background: #101010;
+    border: 1px solid #292929;
+    border-radius: 8px;
+    padding: 18px;
+    transition: 0.3s ease;
+}
+
+.tech-group:hover {
+    border-color: #16a34a;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px #16a34a12;
+}
+
+.tech-group h3 {
+    color: #22c55e;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.tech-tags span {
+    background: #191919;
+    border: 1px solid #303030;
+    color: #ccc;
+    padding: 6px 9px;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    transition: 0.25s ease;
+}
+
+.tech-tags span:hover {
+    color: #22c55e;
+    border-color: #16a34a;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 760px) {
+
+    .tech-stack {
+        margin-top: 40px;
+    }
+
+    .tech-groups {
+        grid-template-columns: 1fr;
+    }
+
+    .tech-group {
+        padding: 20px;
+    }
+
 }
