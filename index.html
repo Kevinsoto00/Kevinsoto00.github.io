@@ -275,66 +275,12 @@
             <p class="eyebrow">Sector 03 · Sapphire Saturn</p>
             <h2>Selected work<span>.</span></h2>
           </div>
-          <button type="button" id="jump-flow-btn" class="button button-primary">Interactive Data Flow ↓</button>
-        </div>
-        <div class="project-grid">
-          <div class="project-card">
-            <div>
-              <span class="project-number">01 · Databases</span>
-              <h3>MongoDB → Neo4j Migration</h3>
-              <p>Data integration and migration project transferring records between a document database and a graph database.</p>
-            </div>
-            <div class="project-foot">
-              <div class="meta-line">Node.js · MongoDB · Neo4j</div>
-              <div class="project-actions">
-                <button type="button" class="arch-btn" data-project="mongo-neo4j">View architecture →</button>
-                <a class="project-link" href="https://github.com/Kevinsoto00/mongodb-neo4j-migration" target="_blank" rel="noreferrer">View repository ↗</a>
-              </div>
-            </div>
-          </div>
-          <div class="project-card">
-            <div>
-              <span class="project-number">02 · Big Data</span>
-              <h3>Hadoop &amp; Spark Processing</h3>
-              <p>Distributed storage and data processing workflows powered by HDFS, Apache Spark, and Docker containers.</p>
-            </div>
-            <div class="project-foot">
-              <div class="meta-line">Hadoop · Spark · Docker</div>
-              <div class="project-actions">
-                <button type="button" class="arch-btn" data-project="hadoop-spark">View architecture →</button>
-                <a class="project-link" href="https://github.com/Kevinsoto00" target="_blank" rel="noreferrer">View on GitHub ↗</a>
-              </div>
-            </div>
-          </div>
-          <div class="project-card">
-            <div>
-              <span class="project-number">03 · Data Visualization</span>
-              <h3>Visualization Dashboard</h3>
-              <p>Interactive data visualizations built to explore and communicate metrics clearly through charts.</p>
-            </div>
-            <div class="project-foot">
-              <div class="meta-line">JavaScript · Google Charts · HTML</div>
-              <div class="project-actions">
-                <button type="button" class="arch-btn" data-project="charts-dashboard">View architecture →</button>
-                <a class="project-link" href="https://github.com/Kevinsoto00" target="_blank" rel="noreferrer">View on GitHub ↗</a>
-              </div>
-            </div>
-          </div>
-          <div class="project-card">
-            <div>
-              <span class="project-number">04 · Data Analysis</span>
-              <h3>Statistical &amp; Inequality Analysis</h3>
-              <p>Socioeconomic data analysis exploring the evolution of the Gini coefficient across European countries.</p>
-            </div>
-            <div class="project-foot">
-              <div class="meta-line">R · Excel · Power BI</div>
-              <div class="project-actions">
-                <button type="button" class="arch-btn" data-project="gini-analysis">View architecture →</button>
-                <a class="project-link" href="https://github.com/Kevinsoto00" target="_blank" rel="noreferrer">View on GitHub ↗</a>
-              </div>
-            </div>
+          <div class="proj-actions-top">
+            <button type="button" id="sync-repos-btn" class="button button-secondary">Sync GitHub</button>
+            <button type="button" id="jump-flow-btn" class="button button-primary">Interactive Data Flow ↓</button>
           </div>
         </div>
+        <div class="project-grid" id="project-grid"></div>
 
         <!-- Interactive Data Flow Architecture -->
         <div class="flow-card" id="data-flow-card">

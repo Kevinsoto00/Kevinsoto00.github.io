@@ -257,6 +257,7 @@ h1, h2, h3 { font-family: "Outfit", sans-serif; line-height: 1.12; letter-spacin
 .flow-node span { display: block; font-size: 0.76rem; color: var(--muted); }
 
 .education-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.proj-actions-top { display: flex; gap: 10px; flex-wrap: wrap; }
 .education-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
 .education-box { display: flex; flex-direction: column; gap: 10px; }
 .edu-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }

@@ -470,9 +470,8 @@ techChips.forEach((chip) => {
 });
 
 const CV_LINKS = {
-  // Paste your direct download URLs here if hosted (e.g. "cv-es.pdf", "cv-en.pdf"):
-  es: "",
-  en: ""
+  es: "https://kevinsoto00.github.io/cv/CV-Kevin-Soto-ES.pdf",
+  en: "https://kevinsoto00.github.io/cv/CV-Kevin-Soto-EN.pdf"
 };
 
 const cvModal = document.getElementById("cv-modal");
@@ -509,10 +508,10 @@ document.getElementById("cv-en-btn").addEventListener("click", () => downloadCv(
 document.getElementById("close-cv-btn").addEventListener("click", () => cvModal.classList.add("hidden"));
 document.getElementById("print-cv-btn").addEventListener("click", () => window.print());
 
-// Project Architecture Modal
-const PROJECTS_DETAIL = {
-  "mongo-neo4j": {
-    category: "01 · Databases",
+// Auto-Synced Live GitHub Repositories + Architecture Modal
+const REPO_PRESETS = {
+  "mongodb-neo4j-migration": {
+    category: "Databases",
     title: "MongoDB → Neo4j Migration",
     desc: "Data integration and migration project transferring records between a document database and a graph database.",
     arch: "Node.js extraction pipeline reading MongoDB collections, normalizing nested documents, and generating transactional Cypher queries in Neo4j.",
@@ -521,73 +520,157 @@ const PROJECTS_DETAIL = {
       "Entity integrity validation across source and target databases.",
       "Public repository featuring a clean, reproducible execution setup."
     ],
-    tags: "Node.js · MongoDB · Neo4j",
-    url: "https://github.com/Kevinsoto00/mongodb-neo4j-migration",
-    linkLabel: "View repository ↗"
+    tags: "Node.js · MongoDB · Neo4j"
   },
-  "hadoop-spark": {
-    category: "02 · Big Data",
-    title: "Hadoop & Spark Processing",
-    desc: "Distributed storage and data processing workflows powered by HDFS, Apache Spark, and Docker containers.",
-    arch: "Containerized multi-node cluster combining HDFS distributed storage with parallel Spark transformations for large-scale workloads.",
-    highlights: [
-      "Environment deployment via Docker for reproducible Big Data clusters.",
-      "Distributed file ingestion and management on HDFS.",
-      "In-memory data transformations and analytics with Apache Spark."
-    ],
-    tags: "Hadoop · Spark · Docker",
-    url: "https://github.com/Kevinsoto00",
-    linkLabel: "View on GitHub ↗"
-  },
-  "charts-dashboard": {
-    category: "03 · Data Visualization",
-    title: "Visualization Dashboard",
-    desc: "Interactive data visualizations built to explore and communicate metrics clearly through charts.",
+  "dashboard-google-charts": {
+    category: "Data Visualization",
+    title: "Interactive Sales Dashboard (Google Charts)",
+    desc: "Interactive sales dashboard built with Google Charts to explore and communicate metrics clearly.",
     arch: "Lightweight frontend application rendering dynamic charts from structured datasets with responsive visual storytelling.",
     highlights: [
       "Interactive chart integration powered by Google Charts.",
       "Visual hierarchy focused on metric clarity and readability.",
       "Responsive layout engineered with clean HTML and JavaScript."
     ],
-    tags: "JavaScript · Google Charts · HTML",
-    url: "https://github.com/Kevinsoto00",
-    linkLabel: "View on GitHub ↗"
+    tags: "JavaScript · Google Charts · HTML"
   },
-  "gini-analysis": {
-    category: "04 · Data Analysis",
-    title: "Statistical & Inequality Analysis",
-    desc: "Socioeconomic data analysis exploring the evolution of the Gini coefficient across European countries.",
-    arch: "Analytical workflow combining Excel preprocessing, statistical modeling in R, and interactive executive dashboards in Power BI.",
+  "fundamentals-of-data-science": {
+    category: "Data Science · UNIR",
+    title: "Fundamentals of Data Science",
+    desc: "Development of 10 practical exercises involving data analysis, classification, and visualization for Applied Data Science at UNIR.",
+    arch: "End-to-end data exploration covering structured/unstructured classification, COVID-19 and OpenML datasets, CSV-to-JSON conversion, and GDP visualization.",
     highlights: [
-      "Historical longitudinal comparison across multiple European countries.",
-      "Statistical metric calculation and data cleaning in R.",
-      "Interactive executive visualization and storytelling in Power BI."
+      "10 applied exercises in data analysis, classification, and visualization.",
+      "Exploration of COVID-19, OpenML house sales, and economic datasets.",
+      "CSV to JSON data transformation and Big Data 7 Vs case application."
     ],
-    tags: "R · Excel · Power BI",
-    url: "https://github.com/Kevinsoto00",
-    linkLabel: "View on GitHub ↗"
+    tags: "Data Analysis · Classification · JSON · Excel"
+  },
+  "power-bi": {
+    category: "Business Intelligence",
+    title: "Power BI Analytics",
+    desc: "Business Intelligence dashboards, data modeling, and visual storytelling built with Microsoft Power BI.",
+    arch: "Analytical reporting repository structured for Power BI data models, KPI measures, and interactive comparative visualizations.",
+    highlights: [
+      "Executive KPI modeling and longitudinal trend comparisons.",
+      "Interactive slicers and visual storytelling for decision-making.",
+      "Synced directly from GitHub as new BI reports are published."
+    ],
+    tags: "Power BI · Data Modeling · Analytics"
+  },
+  "myheroapp": {
+    category: "Software Engineering",
+    title: "MyHeroApp",
+    desc: "Object-oriented Java application project focused on modular software design and clean code structure.",
+    arch: "Java-based application organized with object-oriented principles, modular entity modeling, and structured control flow.",
+    highlights: [
+      "Object-oriented modeling and separation of responsibilities in Java.",
+      "Clean repository structure hosted on GitHub.",
+      "Version-controlled software engineering project."
+    ],
+    tags: "Java · OOP · Git"
   }
 };
 
+const FALLBACK_REPOS = [
+  { name: "Power-Bi", html_url: "https://github.com/Kevinsoto00/Power-Bi", description: null, language: null, fork: false },
+  { name: "fundamentals-of-data-science", html_url: "https://github.com/Kevinsoto00/fundamentals-of-data-science", description: "Development of 10 practical exercises involving data analysis, classification and visualization", language: null, fork: false },
+  { name: "mongodb-neo4j-migration", html_url: "https://github.com/Kevinsoto00/mongodb-neo4j-migration", description: "Data integration and migration project", language: "JavaScript", fork: false },
+  { name: "Dashboard-google-charts", html_url: "https://github.com/Kevinsoto00/Dashboard-google-charts", description: "Interactive sales dashboard", language: "JavaScript", fork: false },
+  { name: "MyHeroApp", html_url: "https://github.com/Kevinsoto00/MyHeroApp", description: null, language: "Java", fork: false }
+];
+
+const IGNORED_REPOS = new Set(["kevinsoto00", "kevinsoto00.github.io"]);
+const projectGrid = document.getElementById("project-grid");
 const projectModal = document.getElementById("project-modal");
-document.querySelectorAll(".arch-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const item = PROJECTS_DETAIL[btn.dataset.project];
-    if (!item) return;
-    playTone(620, 880, 0.08);
-    document.getElementById("pm-category").textContent = item.category;
-    document.getElementById("pm-title").textContent = item.title;
-    document.getElementById("pm-desc").textContent = item.desc;
-    document.getElementById("pm-arch").textContent = item.arch;
-    document.getElementById("pm-tags").textContent = item.tags;
-    const link = document.getElementById("pm-link");
-    link.href = item.url;
-    link.textContent = item.linkLabel;
-    const list = document.getElementById("pm-highlights");
-    list.innerHTML = item.highlights.map((h) => "<li>" + h + "</li>").join("");
-    projectModal.classList.remove("hidden");
+const syncReposBtn = document.getElementById("sync-repos-btn");
+let projectsMap = {};
+
+function formatRepoTitle(name) {
+  return name.replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
+function renderProjects(repos) {
+  projectsMap = {};
+  projectGrid.innerHTML = "";
+  repos.forEach((repo, idx) => {
+    const key = repo.name.toLowerCase();
+    const preset = REPO_PRESETS[key];
+    const num = String(idx + 1).padStart(2, "0");
+    const item = preset ? {
+      category: num + " · " + preset.category,
+      title: preset.title,
+      desc: preset.desc,
+      arch: preset.arch,
+      highlights: preset.highlights,
+      tags: preset.tags,
+      url: repo.html_url,
+      linkLabel: "View repository ↗"
+    } : {
+      category: num + " · " + (repo.language || "GitHub Repository"),
+      title: formatRepoTitle(repo.name),
+      desc: repo.description || "Public repository hosted on GitHub under Kevinsoto00.",
+      arch: "Automatically synced from GitHub (Kevinsoto00/" + repo.name + ").",
+      highlights: [
+        "Direct public repository: Kevinsoto00/" + repo.name,
+        repo.language ? "Primary language detected: " + repo.language : "Public GitHub source repository",
+        "Automatically updates whenever new repositories are pushed to GitHub"
+      ],
+      tags: repo.language || "GitHub · Repository",
+      url: repo.html_url,
+      linkLabel: "View repository ↗"
+    };
+    projectsMap[repo.name] = item;
+
+    const card = document.createElement("div");
+    card.className = "project-card";
+    card.innerHTML =
+      '<div><span class="project-number">' + item.category + '</span><h3>' + item.title + '</h3><p>' + item.desc + '</p></div>' +
+      '<div class="project-foot"><div class="meta-line">' + item.tags + '</div>' +
+      '<div class="project-actions"><button type="button" class="arch-btn" data-project="' + repo.name + '">View architecture →</button>' +
+      '<a class="project-link" href="' + item.url + '" target="_blank" rel="noreferrer">' + item.linkLabel + '</a></div></div>';
+    projectGrid.appendChild(card);
   });
-});
+
+  projectGrid.querySelectorAll(".arch-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const item = projectsMap[btn.dataset.project];
+      if (!item) return;
+      playTone(620, 880, 0.08);
+      document.getElementById("pm-category").textContent = item.category;
+      document.getElementById("pm-title").textContent = item.title;
+      document.getElementById("pm-desc").textContent = item.desc;
+      document.getElementById("pm-arch").textContent = item.arch;
+      document.getElementById("pm-tags").textContent = item.tags;
+      const link = document.getElementById("pm-link");
+      link.href = item.url;
+      link.textContent = item.linkLabel;
+      document.getElementById("pm-highlights").innerHTML = item.highlights.map((h) => "<li>" + h + "</li>").join("");
+      projectModal.classList.remove("hidden");
+    });
+  });
+}
+
+async function fetchGitHubRepos(playSound) {
+  if (syncReposBtn) syncReposBtn.textContent = "Syncing...";
+  try {
+    const res = await fetch("https://api.github.com/users/Kevinsoto00/repos?sort=updated&per_page=30");
+    if (!res.ok) throw new Error("GitHub API error");
+    const data = await res.json();
+    const list = data.filter((r) => !r.fork && !IGNORED_REPOS.has(r.name.toLowerCase()));
+    renderProjects(list.length ? list : FALLBACK_REPOS);
+    if (playSound) playTone(620, 880, 0.08);
+  } catch (e) {
+    renderProjects(FALLBACK_REPOS);
+  } finally {
+    if (syncReposBtn) syncReposBtn.textContent = "Sync GitHub";
+  }
+}
+
+renderProjects(FALLBACK_REPOS);
+fetchGitHubRepos(false);
+if (syncReposBtn) syncReposBtn.addEventListener("click", () => fetchGitHubRepos(true));
+
 document.getElementById("close-pm-btn").addEventListener("click", () => projectModal.classList.add("hidden"));
 projectModal.addEventListener("click", (e) => {
   if (e.target === projectModal) projectModal.classList.add("hidden");
