@@ -226,8 +226,16 @@ function updateOrbits(now) {
   if (!hoveringPlanet) orbitTime += dt;
 
   const stageSize = solarStage ? Math.min(solarStage.clientWidth, solarStage.clientHeight) : 920;
-  const scale = Math.min(1, Math.max(0.32, (stageSize - 76) / 1050));
+  const isMobileStage = stageSize < 520;
+  const scale = isMobileStage
+    ? Math.max(0.24, (stageSize - 102) / 1010)
+    : Math.min(1, Math.max(0.32, (stageSize - 76) / 1050));
   const half = stageSize / 2;
+
+  const sunCore = document.querySelector(".sun-core");
+  if (sunCore) {
+    sunCore.style.transform = isMobileStage ? "scale(0.68)" : "none";
+  }
 
   let defsMarkup = "";
   let pathsMarkup = "";
@@ -246,6 +254,11 @@ function updateOrbits(now) {
       const y = Math.sin(angle) * r;
       planetEl.style.transform = `translate(${x}px, ${y}px)`;
       planetEl.style.zIndex = "30";
+      const sphereEl = planetEl.querySelector(".planet-sphere");
+      if (sphereEl) {
+        sphereEl.style.transform = isMobileStage ? "scale(0.56)" : "";
+        sphereEl.style.margin = isMobileStage ? "-10px 0" : "";
+      }
 
       const tailAngle = angle - 0.72;
       const x1 = Math.cos(tailAngle) * r;

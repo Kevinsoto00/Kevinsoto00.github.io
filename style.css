@@ -287,3 +287,35 @@ footer { border-top: 1px solid var(--line); padding: 22px 28px; display: flex; j
   .about-grid, .skill-groups, .project-grid, .education-grid, .flow-nodes { grid-template-columns: 1fr; }
   .solar-stage { height: 560px; }
 }
+
+@media (max-width: 640px) {
+  .site-header {
+    height: auto;
+    padding: 12px 16px;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+  }
+  .header-left { grid-column: 1; grid-row: 1; }
+  .header-right { grid-column: 2; grid-row: 1; gap: 6px; }
+  .header-center { grid-column: 1 / -1; grid-row: 2; }
+  .stage-label { display: none !important; }
+  .logo { font-size: 1.4rem; }
+  .nav-cta { padding: 7px 11px; font-size: 0.76rem; }
+  .return-planets-btn { padding: 7px 14px; font-size: 0.78rem; gap: 7px; }
+  .orbit-terminal { max-width: 100%; }
+  .welcome-view { padding: 28px 16px; min-height: calc(100vh - 90px); }
+  .welcome-box h1 { font-size: clamp(1.85rem, 8vw, 2.5rem); }
+  .welcome-lead { font-size: 0.95rem; }
+  .guide-card { padding: 16px 18px; }
+  .planets-view { padding: 18px 14px 28px; overflow-x: hidden; }
+  .solar-stage { height: 390px; }
+  .planet-tag { font-size: 0.64rem; padding: 2px 7px; margin-top: 4px; }
+  .planet-info-bar { padding: 12px 14px; font-size: 0.82rem; }
+  .section-view { padding: 28px 16px 48px; }
+  .skill-card, .project-card, .education-box, .contact-box, .flow-card { padding: 18px; }
+  .code-lines { overflow-x: auto; font-size: 0.7rem; }
+  .modal-card { padding: 16px; }
+  .modal-head { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .modal-actions { flex-wrap: wrap; }
+  footer { padding: 18px 16px; }
+}
