@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#040814">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="description" content="Professional portfolio of Kevin Soto, Software Engineering graduate and Master's student in Big Data at UNIR.">
   <title>Kevin Soto | Software Engineer & Big Data</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -76,7 +79,7 @@
   <!-- Clean Header: navigation happens exclusively via planets -->
   <header class="site-header">
     <div class="header-left">
-      <button type="button" id="logo-home-btn" class="logo">KS<span>.</span></button>
+      <button type="button" id="logo-home-btn" class="logo hidden">KS<span>.</span></button>
     </div>
     <div class="header-center">
       <button type="button" id="back-to-planets-btn" class="return-planets-btn hidden">
@@ -101,7 +104,6 @@
           <div id="orbit-terminal-log" class="term-log"></div>
         </div>
       </div>
-      <span id="header-stage-label" class="stage-label">Welcome</span>
     </div>
     <div class="header-right">
       <button type="button" id="audio-toggle-btn" class="nav-cta audio-btn active" aria-pressed="true">Sound On</button>
@@ -113,17 +115,55 @@
     <!-- 2. Welcome Screen -->
     <section id="welcome-view" class="welcome-view">
       <div class="welcome-box">
-        <p class="eyebrow" id="welcome-eyebrow">Welcome to my portfolio · Software Engineer &amp; M.Sc. in Big Data (UNIR)</p>
-        <h1 id="welcome-title">Hi, I&apos;m <span>Kevin Soto.</span><br>Explore my technical universe.</h1>
-        <p class="welcome-lead" id="welcome-lead">Graduated Software Engineer currently pursuing a Master&apos;s degree in Big Data at UNIR, focused on backend engineering, database systems, and data analytics &amp; visualization.</p>
+        <h1 id="welcome-title">Hello, welcome to <span>my technical universe</span></h1>
 
         <div class="guide-card">
-          <h2 id="guide-title">How to navigate the portfolio</h2>
-          <p id="guide-body">Inside, you&apos;ll find an interactive solar system with planets orbiting around the sun. <strong>Each planet takes you to a dedicated section</strong> (About Me, Skills, Projects, Education, and Contact). Whenever you want to switch sections, use the top-center button to return to the planets.</p>
+          <span class="guide-horizon" aria-hidden="true"></span>
+          <span class="guide-corner tl" aria-hidden="true"></span>
+          <span class="guide-corner tr" aria-hidden="true"></span>
+          <span class="guide-corner bl" aria-hidden="true"></span>
+          <span class="guide-corner br" aria-hidden="true"></span>
+
+          <div class="guide-head">
+            <div class="guide-title-row">
+              <div class="guide-orbit-icon" aria-hidden="true">
+                <span class="guide-orbit-ring-outer"></span>
+                <span class="guide-orbit-ring-inner"></span>
+                <span class="guide-orbit-sun"></span>
+                <span class="guide-orbit-planet-track"><span class="guide-orbit-planet"></span></span>
+              </div>
+              <div>
+                <p class="eyebrow">Orbital Navigation</p>
+                <h2 id="guide-title">How to navigate the portfolio</h2>
+              </div>
+            </div>
+            <span class="guide-sectors-count tabular">5 Orbiting Sectors</span>
+          </div>
+
+          <p id="guide-body" class="guide-intro">Inside, you&apos;ll find an interactive solar system with planets orbiting around the sun. <strong>Each planet opens a dedicated section</strong> of the portfolio.</p>
+
+          <div class="guide-steps">
+            <div class="guide-step">
+              <p class="guide-step-title tabular">01 &middot; Enter Orbit</p>
+              <p>Launch the interactive solar system centered around the sun.</p>
+            </div>
+            <div class="guide-step">
+              <p class="guide-step-title tabular">02 &middot; Choose a Planet</p>
+              <p>Hover to pause any orbit, then click a planet to warp in.</p>
+            </div>
+            <div class="guide-step">
+              <p class="guide-step-title tabular">03 &middot; Switch Sectors</p>
+              <p>Use the top-center button anytime to return to orbit.</p>
+            </div>
+          </div>
+
+          <p class="guide-sectors-line">
+            <span>Sectors:</span> 01 About Me &middot; 02 Skills &middot; 03 Projects &middot; 04 Education &amp; CV &middot; 05 Contact
+          </p>
         </div>
 
         <div class="welcome-actions">
-          <button type="button" id="enter-planets-btn" class="button button-primary">Enter the planets →</button>
+          <button type="button" id="enter-planets-btn" class="button button-primary">Enter the planets &rarr;</button>
         </div>
       </div>
     </section>
@@ -148,32 +188,52 @@
 
         <div class="sun-core" aria-hidden="true">
           <div class="sun-corona"></div>
+          <div class="sun-ring"></div>
           <div class="sun-sphere"></div>
         </div>
 
         <button type="button" class="orbit-planet" data-index="0" data-target="sobre-mi" data-name="About Me" data-desc="Profile as a graduated Software Engineer, UNIR Master's track, and technical focus.">
-          <span class="planet-sphere p-cryo"><span class="moon"></span></span>
-          <span class="planet-tag">01. About Me</span>
+          <span class="planet-wrap">
+            <span class="moon-track"></span>
+            <span class="planet-sphere p-earth"></span>
+            <span class="moon-orbit"><span class="moon moon-earth"></span></span>
+          </span>
+          <span class="planet-tag">About Me</span>
         </button>
 
         <button type="button" class="orbit-planet" data-index="1" data-target="habilidades" data-name="Skills" data-desc="Programming languages, database engines, and Big Data infrastructure tools.">
-          <span class="planet-sphere p-cobalt"></span>
-          <span class="planet-tag">02. Skills</span>
+          <span class="planet-wrap">
+            <span class="planet-sphere p-mars"></span>
+          </span>
+          <span class="planet-tag">Skills</span>
         </button>
 
         <button type="button" class="orbit-planet" data-index="2" data-target="proyectos" data-name="Projects" data-desc="MongoDB → Neo4j migration, Spark/Hadoop processing, and analytical dashboards.">
-          <span class="planet-sphere p-saturn"><span class="ring-back-outer"></span><span class="ring-back"></span><span class="ring-front-outer"></span><span class="ring-front"></span><span class="moon"></span></span>
-          <span class="planet-tag">03. Projects</span>
+          <span class="planet-wrap has-rings">
+            <span class="ring-back-wrap"><span class="ring-outer"></span><span class="ring-gap"></span><span class="ring-mid"></span><span class="ring-inner"></span><span class="ring-shadow"></span></span>
+            <span class="moon-track track-wide"></span>
+            <span class="planet-sphere p-saturn"></span>
+            <span class="ring-front-wrap"><span class="ring-outer"></span><span class="ring-gap"></span><span class="ring-mid"></span><span class="ring-inner"></span></span>
+            <span class="moon-orbit orbit-wide"><span class="moon moon-titan"></span></span>
+            <span class="moon-orbit-fast"><span class="moon-micro"></span></span>
+          </span>
+          <span class="planet-tag">Projects</span>
         </button>
 
         <button type="button" class="orbit-planet" data-index="3" data-target="formacion" data-name="Education & CV" data-desc="Software Engineering (Graduated), Big Data Master's at UNIR, and Resume.">
-          <span class="planet-sphere p-nebula"><span class="ring-back-outer"></span><span class="ring-back"></span><span class="ring-front-outer"></span><span class="ring-front"></span></span>
-          <span class="planet-tag">04. Education &amp; CV</span>
+          <span class="planet-wrap">
+            <span class="planet-sphere p-jupiter"></span>
+          </span>
+          <span class="planet-tag">Education &amp; CV</span>
         </button>
 
         <button type="button" class="orbit-planet" data-index="4" data-target="contacto" data-name="Contact" data-desc="Direct connection to GitHub repositories and collaboration opportunities.">
-          <span class="planet-sphere p-pulsar"><span class="moon"></span></span>
-          <span class="planet-tag">05. Contact</span>
+          <span class="planet-wrap">
+            <span class="moon-track"></span>
+            <span class="planet-sphere p-neptune"></span>
+            <span class="moon-orbit"><span class="moon moon-triton"></span></span>
+          </span>
+          <span class="planet-tag">Contact</span>
         </button>
       </div>
 
@@ -187,7 +247,7 @@
       <!-- 01. About Me -->
       <article id="sec-sobre-mi" class="portfolio-panel hidden">
         <div class="panel-header">
-          <p class="eyebrow">Sector 01 · Planet Cryo-Alpha</p>
+          <p class="eyebrow">Earth Orbit · Planet Earth</p>
           <h2>About Me</h2>
         </div>
         <div class="about-grid">
@@ -201,11 +261,11 @@
           <div class="hero-card" id="tilt-card">
             <div class="card-top"><span>PROFILE · 001</span><span>2026</span></div>
             <div class="avatar">KS</div>
-            <h3>Software Engineer &amp; Big Data</h3>
-            <p class="card-sub">Backend · Databases · Big Data Analytics</p>
+            <h3>Kevin Antonio Soto Laura</h3>
+            <p class="card-sub">Software Engineer · Backend · Big Data Analytics</p>
             <div class="code-lines">
               <span><i>01</i> const developer = {</span>
-              <span><i>02</i> &nbsp; name: "Kevin Soto",</span>
+              <span><i>02</i> &nbsp; name: "Kevin Antonio Soto Laura",</span>
               <span><i>03</i> &nbsp; degree: "Software Engineer (Graduated)",</span>
               <span><i>04</i> &nbsp; masters: "Big Data · UNIR (In Progress)",</span>
               <span><i>05</i> &nbsp; building: "the future"</span>
@@ -220,7 +280,7 @@
       <article id="sec-habilidades" class="portfolio-panel hidden">
         <div class="panel-header skills-top">
           <div>
-            <p class="eyebrow">Sector 02 · Planet Cobalt-Grid</p>
+            <p class="eyebrow">Mars Orbit · Planet Mars</p>
             <h2>Tools &amp; technologies <span>I work with.</span></h2>
           </div>
           <div class="filter-bar">
@@ -272,12 +332,33 @@
       <article id="sec-proyectos" class="portfolio-panel hidden">
         <div class="panel-header education-head">
           <div>
-            <p class="eyebrow">Sector 03 · Sapphire Saturn</p>
+            <p class="eyebrow">Saturn Orbit · Planet Saturn</p>
             <h2>Selected work<span>.</span></h2>
           </div>
           <div class="proj-actions-top">
             <button type="button" id="sync-repos-btn" class="button button-secondary">Sync GitHub</button>
             <button type="button" id="jump-flow-btn" class="button button-primary">Interactive Data Flow ↓</button>
+          </div>
+        </div>
+        <div id="github-stats-card" class="gh-stats-card">
+          <div class="gh-stats-grid">
+            <div class="gh-stat-cell">
+              <span class="gh-stat-label">Public Repositories</span>
+              <div class="gh-stat-val"><strong id="gh-repo-count" class="tabular">5</strong><small>synced · Kevinsoto00</small></div>
+            </div>
+            <div class="gh-stat-cell">
+              <span class="gh-stat-label">GitHub Stars</span>
+              <div class="gh-stat-val"><strong id="gh-star-count" class="tabular">0</strong><small>total stars</small></div>
+            </div>
+            <div class="gh-stat-cell">
+              <span class="gh-stat-label">Latest Activity</span>
+              <div id="gh-latest-repo" class="gh-latest-name">Power-Bi</div>
+              <small id="gh-latest-date" class="gh-latest-date tabular"></small>
+            </div>
+          </div>
+          <div class="gh-lang-wrap">
+            <div id="gh-lang-bar" class="gh-lang-bar"></div>
+            <div id="gh-lang-legend" class="gh-lang-legend"></div>
           </div>
         </div>
         <div class="project-grid" id="project-grid"></div>
@@ -304,10 +385,14 @@
       <article id="sec-formacion" class="portfolio-panel hidden">
         <div class="panel-header education-head">
           <div>
-            <p class="eyebrow">Sector 04 · Planet Nebula</p>
+            <p class="eyebrow">Jupiter Orbit · Planet Jupiter</p>
             <h2>Academic <span>background.</span></h2>
           </div>
-          <button type="button" id="open-cv-edu" class="button button-primary">View Resume</button>
+          <div class="proj-actions-top">
+            <button type="button" id="open-cv-edu" class="button button-primary">View CV</button>
+            <a class="button button-secondary" href="/assets/aistudio/Kevin_Soto_CV_ES_969debbe.pdf" download="Kevin_Soto_CV_Espanol.pdf">Spanish CV ↓</a>
+            <a class="button button-secondary" href="/assets/aistudio/Kevin_Soto_CV_EN_754078fe.pdf" download="Kevin_Soto_CV_English.pdf">English CV ↓</a>
+          </div>
         </div>
         <div class="education-grid">
           <div class="education-box">
@@ -320,24 +405,41 @@
           </div>
           <div class="education-box">
             <div class="edu-meta">
-              <p class="project-number">University Degree</p>
+              <p class="project-number">UAdeO · Universidad Autónoma de Occidente</p>
               <span class="edu-status">Graduated</span>
             </div>
             <h3>B.S. in Software Engineering</h3>
-            <p>Completed degree in software programming, relational and NoSQL databases, systems architecture, and backend engineering.</p>
+            <p>Completed degree in software programming, relational and NoSQL databases, systems architecture, and backend engineering (Mexican professional license).</p>
           </div>
         </div>
       </article>
 
       <!-- 05. Contact -->
       <article id="sec-contacto" class="portfolio-panel hidden">
-        <div class="contact-box">
-          <p class="eyebrow">Sector 05 · Star Pulsar</p>
-          <h2>Let&apos;s turn an idea<br>into <span>reality.</span></h2>
-          <p>Explore my projects, source code, and technical growth directly on GitHub, or review my full resume.</p>
-          <div class="welcome-actions">
-            <a class="button button-primary" href="https://github.com/Kevinsoto00" target="_blank" rel="noreferrer">Visit my GitHub ↗</a>
-            <button type="button" id="open-cv-contact" class="button button-secondary">View Resume</button>
+        <div class="contact-box contact-split">
+          <div>
+            <p class="eyebrow">Neptune Orbit · Planet Neptune · Kevin Antonio Soto Laura</p>
+            <h2>Let&apos;s turn an idea<br>into <span>reality.</span></h2>
+            <p>Reach out directly by email or phone, or explore my source code and technical projects on GitHub.</p>
+            <div class="welcome-actions contact-actions-left">
+              <a class="button button-primary" href="mailto:kevingladate0092@gmail.com?subject=Portfolio%20Inquiry%20-%20Kevin%20Soto">Send Email ↗</a>
+              <a class="button button-secondary" href="https://wa.me/526682761058?text=Hi%20Kevin%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noreferrer">WhatsApp ↗</a>
+              <a class="button button-secondary" href="https://github.com/Kevinsoto00" target="_blank" rel="noreferrer">Visit my GitHub ↗</a>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-card-head">
+              <p class="eyebrow">Direct Contact</p>
+              <h3>Kevin Antonio Soto Laura</h3>
+            </div>
+            <div class="contact-row">
+              <a href="mailto:kevingladate0092@gmail.com">kevingladate0092@gmail.com</a>
+              <button type="button" class="copy-mini-btn" data-copy="kevingladate0092@gmail.com">Copy</button>
+            </div>
+            <div class="contact-row">
+              <a href="tel:+526682761058" class="tabular">+52 668 276 1058</a>
+              <button type="button" class="copy-mini-btn" data-copy="+526682761058">Copy</button>
+            </div>
           </div>
         </div>
       </article>
@@ -347,38 +449,42 @@
   <footer>
     <p>Designed &amp; built by Kevin Soto · <span id="year"></span></p>
     <div class="footer-links">
-      <button type="button" id="goto-welcome-btn" class="footer-btn">Welcome</button>
+      <button type="button" id="goto-welcome-btn" class="footer-btn hidden">Welcome</button>
       <button type="button" id="replay-robot-btn" class="footer-btn">Replay loading robot</button>
     </div>
   </footer>
 
   <!-- CV Modal -->
-  <div id="cv-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Kevin Soto Resume">
+  <div id="cv-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Kevin Antonio Soto Laura CV">
     <div class="modal-card">
       <div class="modal-head">
         <div>
           <p class="eyebrow">Curriculum Vitae</p>
-          <h3>Kevin Soto · Software Engineer &amp; Big Data</h3>
+          <h3>Kevin Antonio Soto Laura · Software Engineer &amp; Big Data</h3>
         </div>
         <div class="modal-actions">
           <button type="button" id="cv-en-btn" class="button button-primary">English</button>
-          <button type="button" id="cv-es-btn" class="button button-secondary">Español</button>
+          <button type="button" id="cv-es-btn" class="button button-secondary">Spanish</button>
           <button type="button" id="print-cv-btn" class="button button-secondary">PDF</button>
           <button type="button" id="close-cv-btn" class="modal-close" aria-label="Close">✕</button>
         </div>
       </div>
       <div class="modal-body" id="cv-printable">
-        <p><strong>Profile:</strong> Graduated Software Engineer and current Master&apos;s student in Big Data at UNIR (United States), focused on backend engineering, database systems, and data visualization.</p>
+        <p><strong>Profile:</strong> Software Engineer with a degree from UAdeO and Big Data Master&apos;s candidate at UNIR, focused on backend engineering, databases, data processing, and visualization.</p>
+        <p><strong>Location &amp; Contact:</strong> Macomb, Illinois · kevingladate0092@gmail.com · <span class="tabular">+52 668 276 1058</span></p>
         <p><strong>GitHub:</strong> <a href="https://github.com/Kevinsoto00" target="_blank" rel="noreferrer">github.com/Kevinsoto00</a></p>
         <hr>
         <h4>Education</h4>
-        <p>• Master&apos;s Degree in Big Data — UNIR (International University of La Rioja) · In Progress</p>
-        <p>• B.S. in Software Engineering — University Degree · Graduated</p>
+        <p>• Master&apos;s in Big Data — Universidad Internacional de La Rioja (UNIR) · In Progress</p>
+        <p>• Bachelor&apos;s in Software Engineering — Universidad Autónoma de Occidente (UAdeO) · Graduated (Mexican professional license)</p>
         <hr>
-        <h4>Technologies</h4>
-        <p>Development: JavaScript, Python, Java, Node.js, HTML5, CSS3</p>
-        <p>Databases: MongoDB, Neo4j, Redis, Cassandra, SQL</p>
-        <p>Data &amp; Infrastructure: Power BI, R, Apache Spark, Hadoop, Docker, Git, GitHub</p>
+        <h4>Professional Experience</h4>
+        <p>• <strong>Assistant General Manager | Cinépolis</strong> (Oct 2025 – Oct 2026) — Coordinated a 20-person team, service standards, and process continuity.</p>
+        <p>• <strong>Warehouse Supervisor | Cinépolis</strong> (Oct 2023 – Oct 2025) — Coordinated an 8-person team and managed inventory records, receiving, storage, and distribution.</p>
+        <hr>
+        <h4>Technical Skills &amp; Languages</h4>
+        <p>Programming &amp; Data: Python, JavaScript, Node.js, SQL, Apache Spark, MongoDB, Neo4j, Redis, Power BI, Docker, Git, GitHub</p>
+        <p>Languages: Spanish (Native) · English (B2 – Upper-Intermediate)</p>
         <hr>
         <h4>Projects</h4>
         <p>• MongoDB → Neo4j Migration (Node.js, MongoDB, Neo4j)</p>
